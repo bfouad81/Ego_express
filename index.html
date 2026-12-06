@@ -817,16 +817,17 @@
     <section class="track-section" id="trackSection">
         <div class="track-container">
             <h2 data-en="Track Your Shipment" data-ar="تتبع شحنتك">Track Your Shipment</h2>
-            <p data-en="Enter your HAWB, AWB, or B/L tracking number for live status updates"
-               data-ar="أدخل رقم البوليصة أو رقم التتبع لمعرفة حالة شحنتك مباشرة">Enter your HAWB, AWB, or B/L tracking number for live status updates</p>
+            <p data-en="Enter your shipment tracking number (SHP_…) for the latest status"
+               data-ar="أدخل رقم تتبع الشحنة (SHP_…) لمعرفة آخر حالة لها">Enter your shipment tracking number (SHP_…) for the latest status</p>
             <form class="track-form" onsubmit="handleERPTrackSubmit(event)">
                 <div class="track-input-wrapper">
                     <input type="text"
                            id="trackingNumber"
                            class="track-input"
-                           placeholder="e.g., EGO-KW-10245"
-                           data-placeholder-en="e.g., EGO-KW-10245"
-                           data-placeholder-ar="مثال: EGO-KW-10245"
+                           placeholder="e.g., SHP_00101"
+                           data-placeholder-en="e.g., SHP_00101"
+                           data-placeholder-ar="مثال: SHP_00101"
+                           autocomplete="off"
                            required>
                 </div>
                 <button type="submit" class="track-btn" data-en="Track Now" data-ar="تتبع الآن">Track Now</button>
@@ -1020,7 +1021,7 @@
                 </div>
             </a>
 
-            <a href="booking.html?scrollTo=booking-form&service=Tracking Services" class="service-card">
+            <a href="#trackSection" class="service-card">
                 <div class="service-icon">📍</div>
                 <div class="service-content">
                     <h3 data-en="SHIPMENT TRACKING" data-ar="تتبع الشحنات">SHIPMENT TRACKING</h3>
@@ -1150,15 +1151,6 @@
                         }
                     }
                 });
-            }
-        }
-
-        function trackShipment(event) {
-            event.preventDefault();
-            const trackingNumber = document.getElementById('trackingNumber').value;
-            
-            if (trackingNumber.trim()) {
-                window.location.href = `tracking.html?number=${encodeURIComponent(trackingNumber)}`;
             }
         }
 
