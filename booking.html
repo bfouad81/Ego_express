@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Shipment - EGO Express</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background: linear-gradient(180deg, #f8f5f0 0%, #ffffff 100%); overflow-x: hidden; transition: all 0.3s ease; }
+        body[dir="rtl"] { font-family: 'Arial', 'Tajawal', sans-serif; }
+        
+        .navbar{ position:fixed; top:0; width:100%; padding:18px 50px; display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.98); backdrop-filter:blur(20px); z-index:2000; box-shadow:0 2px 25px rgba(0,0,0,0.08); transition:all 0.3s ease; direction:ltr !important; }
+        body[dir="rtl"] .navbar{ direction:ltr !important; }
+        .logo-nav{ flex-shrink:0; margin-right:40px; }
+        body[dir="rtl"] .logo-nav{ margin-right:40px; margin-left:0; }
+        .logo-nav img{ height:55px; display:block; transition:transform 0.3s ease; }
+        .logo-nav:hover img{ transform:scale(1.05); }
+        .nav-center{ display:flex; align-items:center; gap:35px; flex:1; white-space:nowrap; }
+        .nav-center a{ text-decoration:none; color:#2c2c2c; font-weight:600; font-size:15px; position:relative; padding:8px 0; transition:all 0.3s ease; white-space:nowrap; }
+        .nav-center a::after{ content:""; position:absolute; bottom:0; left:0; width:0; height:3px; background:linear-gradient(90deg,#ff3333,#ff6666); transition:width 0.3s ease; }
+        .nav-center a:hover{ color:#ff3333; }
+        .nav-center a:hover::after{ width:100%; }
+        .nav-center a.active{ color:#ff3333; }
+        .nav-center a.active::after{ width:100%; }
+        .lang-switcher:hover{ transform:scale(1.1); box-shadow:0 6px 25px rgba(255,51,51,0.5); }
+        .lang-switcher{ width:50px; height:50px; background:#ff3333; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:14px; cursor:pointer; box-shadow:0 4px 20px rgba(255,51,51,0.3); transition:all 0.3s ease; flex-shrink:0; }
+        .hamburger, .mobile-menu{ display:none; }
+        
+        .hero-section { margin-top: 90px; padding: 60px 60px 40px; text-align: center; }
+        .hero-section h1 { font-size: 72px; font-weight: 900; margin-bottom: 20px; }
+        .hero-section h1 .red { color: #FF3333; }
+        .hero-section h1 .black { color: #000; }
+        .hero-section p { font-size: 22px; color: #666; margin-bottom: 40px; }
+        
+        .divider-section { text-align: center; padding: 40px 20px; position: relative; }
+        .divider-section::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: linear-gradient(90deg, transparent, #e0e0e0, transparent); }
+        .divider-text { position: relative; display: inline-block; padding: 0 30px; background: #f8f5f0; font-size: 18px; font-weight: 700; color: #666; }
+        
+        .services-grid-section { padding: 60px 60px; max-width: 1400px; margin: 0 auto; }
+        .services-header { text-align: center; margin-bottom: 50px; }
+        .services-header h2 { font-size: 42px; font-weight: 900; color: #2c2c2c; margin-bottom: 15px; }
+        .services-header p { font-size: 18px; color: #666; }
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .service-card { position: relative; height: 350px; border-radius: 20px; overflow: hidden; cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .service-card-wide { grid-column: span 2; height: 300px; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+        .card-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.6s ease; }
+        .service-card:hover .card-image { transform: scale(1.1); }
+        .card-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%); transition: background 0.3s; }
+        .service-card:hover .card-overlay { background: linear-gradient(to top, rgba(255,51,51,0.9) 0%, rgba(255,51,51,0.5) 50%, rgba(0,0,0,0.2) 100%); }
+        .card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px; z-index: 10; color: white; }
+        .card-title { font-size: 32px; font-weight: 900; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .card-subtitle { font-size: 16px; font-weight: 600; opacity: 0.9; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 5000; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 20px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative; animation: slideUp 0.4s; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border: none; background: #FF3333; color: white; font-size: 28px; border-radius: 50%; cursor: pointer; transition: all 0.3s; z-index: 10; display: flex; align-items: center; justify-content: center; line-height: 1; }
+        body[dir="rtl"] .modal-close { right: auto; left: 20px; }
+        .modal-close:hover { background: #cc0000; transform: rotate(90deg); }
+        .modal-header { padding: 50px 40px 30px; background: linear-gradient(135deg, #FF3333 0%, #cc0000 100%); color: white; text-align: center; }
+        .modal-title { font-size: 32px; font-weight: 900; margin-bottom: 10px; }
+        .modal-subtitle { font-size: 16px; opacity: 0.9; }
+        .modal-body { padding: 40px; }
+        .modal-services { list-style: none; }
+        .modal-service-item { padding: 20px; margin-bottom: 15px; background: #f8f8f8; border-radius: 12px; border-left: 4px solid #FF3333; transition: all 0.3s; }
+        body[dir="rtl"] .modal-service-item { border-left: none; border-right: 4px solid #FF3333; }
+        .modal-service-item:hover { background: #fff; transform: translateX(5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        body[dir="rtl"] .modal-service-item:hover { transform: translateX(-5px); }
+        .modal-service-title { font-size: 20px; font-weight: 700; color: #333; margin-bottom: 8px; }
+        .modal-service-desc { font-size: 15px; color: #666; line-height: 1.6; }
+        .modal-footer { padding: 20px 40px 40px; text-align: center; }
+        .modal-cta { display: inline-block; padding: 15px 40px; background: linear-gradient(135deg, #FF3333 0%, #cc0000 100%); color: white; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 18px; transition: all 0.3s; box-shadow: 0 5px 20px rgba(255, 51, 51, 0.3); }
+        .modal-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 51, 51, 0.4); }
+        
+        .form-container { max-width: 800px; margin: 60px auto 0; padding: 0 20px 80px; }
+        .form-card { background: white; padding: 50px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .form-title { font-size: 36px; font-weight: 900; color: #FF3333; margin-bottom: 10px; text-align: center; }
+        .form-subtitle { font-size: 16px; color: #666; margin-bottom: 40px; text-align: center; }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; font-weight: 700; color: #333; margin-bottom: 10px; font-size: 15px; text-align: left; }
+        body[dir="rtl"] label { text-align: right; }
+        label .required { color: #FF3333; }
+        input, select, textarea { width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; font-family: inherit; transition: all 0.3s; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #FF3333; box-shadow: 0 0 0 4px rgba(255, 51, 51, 0.1); }
+        textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn-submit { width: 100%; padding: 18px; background: linear-gradient(135deg, #FF3333 0%, #cc0000 100%); color: white; border: none; border-radius: 50px; font-size: 20px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 5px 20px rgba(255, 51, 51, 0.3); margin-top: 20px; }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 51, 51, 0.4); }
+        .success-message { display: none; text-align: center; padding: 60px 30px; }
+        .success-message.show { display: block; }
+        .success-icon { font-size: 80px; color: #4CAF50; margin-bottom: 20px; }
+        .success-message h2 { font-size: 36px; font-weight: 900; color: #333; margin-bottom: 15px; }
+        .success-message p { font-size: 18px; color: #666; margin-bottom: 30px; }
+        
+        .bottom-contact { padding: 50px 30px; background: linear-gradient(135deg, #f8f5f0 0%, #fff 100%); border-radius: 20px; margin-top: 40px; }
+        .bottom-contact-title { text-align: center; font-size: 28px; font-weight: 900; color: #2c2c2c; margin-bottom: 10px; }
+        .bottom-contact-subtitle { text-align: center; font-size: 16px; color: #666; margin-bottom: 35px; }
+        .bottom-contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 900px; margin: 0 auto; }
+        .bottom-contact-item { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 25px 20px; background: white; border-radius: 15px; text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+        .bottom-contact-item:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        .bottom-contact-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .bottom-contact-item:hover .bottom-contact-icon { transform: scale(1.1); }
+        .whatsapp-item .bottom-contact-icon { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .phone-item .bottom-contact-icon { background: linear-gradient(135deg, #FF3333, #cc0000); }
+        .email-item .bottom-contact-icon { background: linear-gradient(135deg, #4285F4, #0F9D58); }
+        .bottom-contact-label { font-size: 14px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+        .bottom-contact-value { font-size: 16px; font-weight: 800; color: #2c2c2c; text-align: center; }
+        
+        @media (max-width:1024px){
+            .navbar{ padding:15px 25px; }
+            .logo-nav{ margin-right:0; }
+            body[dir="rtl"] .logo-nav{ margin-right:0; }
+            .logo-nav img{ height:48px; }
+            .nav-center{ display:none; }
+            .hamburger{ display:flex; flex-direction:column; gap:5px; cursor:pointer; padding:8px; margin-right:15px; }
+			.mobile-menu { display:block; }
+            .hamburger span{ width:28px; height:3px; background:#2c2c2c; border-radius:2px; transition:all 0.3s ease; }
+            .hamburger.active span:nth-child(1){ transform:rotate(45deg) translate(8px,8px); background:#ff3333; }
+            .hamburger.active span:nth-child(2){ opacity:0; }
+            .hamburger.active span:nth-child(3){ transform:rotate(-45deg) translate(8px,-8px); background:#ff3333; }
+            .mobile-menu{ position:fixed; top:78px; left:0; right:0; background:#fff; box-shadow:0 10px 40px rgba(0,0,0,0.15); max-height:0; overflow:hidden; transition:max-height 0.4s ease, opacity 0.3s ease; opacity:0; z-index:1999; }
+            .mobile-menu.active{ max-height:400px; opacity:1; }
+            .mobile-menu a{ display:flex; align-items:center; gap:15px; padding:18px 25px; text-decoration:none; color:#2c2c2c; font-weight:600; font-size:16px; border-bottom:1px solid #f0f0f0; transition:all 0.3s ease; }
+            .mobile-menu a:last-child{ border-bottom:none; }
+            .mobile-menu a .icon{ font-size:22px; }
+            .mobile-menu a:hover, .mobile-menu a.active{ background:linear-gradient(90deg,#fff5f5,#fff); color:#ff3333; padding-left:30px; }
+            body[dir="rtl"] .mobile-menu a:hover, body[dir="rtl"] .mobile-menu a.active{ padding-left:25px; padding-right:30px; }
+            .mobile-controls{ display:flex; align-items:center; gap:0; }
+            .lang-switcher{ margin-left:0; }
+            .hero-section { padding: 40px 20px 30px; margin-top: 78px; }
+            .hero-section h1 { font-size: 42px; }
+            .hero-section p { font-size: 16px; }
+            .services-grid-section { padding: 40px 20px; }
+            .services-header h2 { font-size: 32px; }
+            .services-header p { font-size: 16px; }
+            .services-grid { grid-template-columns: 1fr; gap: 20px; }
+            .service-card { height: 280px; }
+            .service-card-wide { grid-column: span 1; height: 280px; }
+            .card-content { padding: 25px; }
+            .card-title { font-size: 24px; }
+            .form-card { padding: 30px 20px; }
+            .form-title { font-size: 28px; }
+            .form-row { grid-template-columns: 1fr; }
+            .bottom-contact-grid { grid-template-columns: 1fr; gap: 15px; }
+            .bottom-contact { padding: 35px 20px; margin-top: 30px; }
+            .bottom-contact-title { font-size: 22px; }
+        }
+    </style>
+</head>
+<body dir="ltr">
+    <section class="hero-section">
+        <h1><span class="red" data-en="Get in" data-ar="تواصل">Get in</span> <span class="black" data-en="Touch" data-ar="معنا">Touch</span></h1>
+        <p data-en="Choose your preferred way to reach us - We're here to help!" data-ar="اختر الطريقة المناسبة للتواصل معنا - نحن هنا لمساعدتك!">Choose your preferred way to reach us - We're here to help!</p>
+    </section>
+
+
+    <section class="services-grid-section">
+        
+        <div class="services-grid">
+            <div class="service-card" onclick="openModal('transport')">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80');"><div class="card-overlay"></div></div>
+                <div class="card-content">
+                    <h3 class="card-title" data-en="Transportation Services" data-ar="خدمات النقل">Transportation Services</h3>
+                    <p class="card-subtitle" data-en="Ocean • Air • Land" data-ar="بحري • جوي • بري">Ocean • Air • Land</p>
+                </div>
+            </div>
+            <div class="service-card" onclick="openModal('shipping')">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=800&q=80');"><div class="card-overlay"></div></div>
+                <div class="card-content">
+                    <h3 class="card-title" data-en="Shipping Services" data-ar="خدمات الشحن">Shipping Services</h3>
+                    <p class="card-subtitle" data-en="FCL • LCL • Multimodal" data-ar="حاويات كاملة • جزئية • متعدد الوسائط">FCL • LCL • Multimodal</p>
+                </div>
+            </div>
+            <div class="service-card" onclick="openModal('warehouse')">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1553413077-190dd305871c?w=800&q=80');"><div class="card-overlay"></div></div>
+                <div class="card-content">
+                    <h3 class="card-title" data-en="Warehousing & Logistics" data-ar="التخزين واللوجستي">Warehousing & Logistics</h3>
+                    <p class="card-subtitle" data-en="Storage • Management • Distribution" data-ar="تخزين • إدارة • توزيع">Storage • Management • Distribution</p>
+                </div>
+            </div>
+            <div class="service-card" onclick="openModal('customs')">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=800&q=80');"><div class="card-overlay"></div></div>
+                <div class="card-content">
+                    <h3 class="card-title" data-en="Customs Services" data-ar="الخدمات الجمركية">Customs Services</h3>
+                    <p class="card-subtitle" data-en="Clearance • Bonded Warehousing" data-ar="تخليص • مستودعات جمركية">Clearance • Bonded Warehousing</p>
+                </div>
+            </div>
+            <div class="service-card service-card-wide" onclick="openModal('door2door')">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=800&q=80');"><div class="card-overlay"></div></div>
+                <div class="card-content">
+                    <h3 class="card-title" data-en="Door to Door Service" data-ar="خدمة من الباب للباب">Door to Door Service</h3>
+                    <p class="card-subtitle" data-en="Complete End-to-End Solutions" data-ar="حلول شاملة من البداية للنهاية">Complete End-to-End Solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="serviceModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="divider-section">
+        <span class="divider-text" data-en="SEND US A QUICK MESSAGE" data-ar="أرسل لنا رسالة سريعة">SEND US A QUICK MESSAGE</span>
+    </div>
+
+    <div class="form-container">
+        <div class="form-card">
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">✓</div>
+                <h2 data-en="Request Submitted!" data-ar="تم إرسال الطلب!">Request Submitted!</h2>
+                <p data-en="Thank you for choosing EGO Express. Our sales team will contact you within 1 hour." data-ar="شكراً لاختيارك إيجو إكسبريس. سيتواصل معك فريق المبيعات خلال ساعة واحدة.">Thank you for choosing EGO Express. Our sales team will contact you within 1 hour.</p>
+                <a href="index.html" class="btn-submit" data-en="Back to Home" data-ar="العودة للرئيسية">Back to Home</a>
+            </div>
+
+            <form id="bookingForm" onsubmit="submitForm(event)">
+<h2 class="form-title"
+    data-en="Speak to a Logistics Specialist"
+    data-ar="تحدث إلى متخصص لوجستي">
+    Speak to a Logistics Specialist
+</h2>
+
+<p class="form-subtitle"
+   data-en="Share your shipment details — we’ll handle the rest professionally"
+   data-ar="شارك تفاصيل شحنتك وسنتولى جميع الإجراءات باحترافية">
+   Share your shipment details — we’ll handle the rest professionally
+</p>
+                <div class="form-row">
+<div class="form-group">
+    <label data-en="Full Name" data-ar="الاسم الكامل">
+        Full Name <span class="required">*</span>
+    </label>
+
+    <input type="text"
+           id="fullName"
+           required
+           placeholder="Example: Bassem Fouad"
+           data-en="Example: Bassem Fouad"
+           data-ar="مثال: باسم فؤاد">
+</div>
+
+                    <div class="form-group">
+                        <label data-en="Mobile Number" data-ar="رقم الهاتف">Mobile Number <span class="required">*</span></label>
+                        <input type="tel" id="mobile" placeholder="+971XXXXXX" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Service Needed" data-ar="الخدمة المطلوبة">Service Needed <span class="required">*</span></label>
+                    <select id="service" required>
+                        <option value="">Select Service</option>
+                        <option value="Ocean Freight">Ocean Freight</option>
+                        <option value="Air Freight">Air Freight</option>
+                        <option value="Land Transport">Land Transport</option>
+                        <option value="Customs Clearance">Customs Clearance</option>
+                        <option value="Warehousing">Warehousing</option>
+                        <option value="Door to Door">Door to Door</option>
+                        <option value="Not Sure">Not Sure - Need Consultation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Brief Description" data-ar="وصف مختصر">Brief Description <span class="required">*</span></label>
+                    <textarea id="description" required placeholder="Tell us about your shipment needs..."></textarea>
+                </div>
+
+             <button type="submit" class="btn-submit" data-en="Send Request" data-ar="إرسال الطلب">Send Request</button>
+<p style="text-align: center; margin-top: 20px; font-size: 14px; color: #999;" 
+   data-en="We'll respond within 1 hour during business hours" 
+   data-ar="سوف نرد خلال ساعة واحدة خلال ساعات العمل">
+   We'll respond within 1 hour during business hours
+</p>
+
+<div class="bottom-contact">
+                    <h3 class="bottom-contact-title" data-en="Prefer Direct Contact?" data-ar="تفضل التواصل المباشر؟">Prefer Direct Contact?</h3>
+                    <p class="bottom-contact-subtitle" data-en="Reach us instantly through your preferred channel" data-ar="تواصل معنا فوراً عبر القناة المفضلة لديك">Reach us instantly through your preferred channel</p>
+                    
+                    <div class="bottom-contact-grid">
+                        <a href="https://wa.me/+96550504886?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20services" class="bottom-contact-item whatsapp-item" target="_blank">
+                            <div class="bottom-contact-icon">
+                                <svg viewBox="0 0 32 32" width="32" height="32"><path fill="#fff" d="M16.002 0C7.164 0 0 7.162 0 16c0 2.848.753 5.521 2.065 7.832L.088 31.61l8.056-2.112A15.892 15.892 0 0016.002 32C24.838 32 32 24.838 32 16S24.838 0 16.002 0zm9.385 22.604c-.393 1.109-1.952 2.032-3.193 2.297-.847.177-1.952.318-5.671-1.218-4.766-1.969-7.845-6.783-8.083-7.095-.233-.312-1.904-2.533-1.904-4.831 0-2.298 1.205-3.43 1.632-3.897.427-.467.932-.583 1.243-.583.311 0 .622.005.893.017.286.013.668-.109.945.721.285.853.972 2.372 1.057 2.543.085.171.142.371.028.583-.114.212-.171.342-.34.525-.171.184-.359.41-.514.55-.171.155-.349.322-.15.634.199.301.884 1.458 1.898 2.361 1.306 1.163 2.408 1.524 2.75 1.695.342.171.542.142.74-.086.198-.228.849-.99 1.076-1.332.227-.342.454-.285.766-.171.312.114 1.982.935 2.324 1.105.342.171.57.256.654.398.085.142.085.82-.308 1.929z"/></svg>
+                            </div>
+                            <span class="bottom-contact-label" data-en="WhatsApp" data-ar="واتساب">WhatsApp</span>
+                            <span class="bottom-contact-value" data-en="Chat Now" data-ar="ابدأ المحادثة">Chat Now</span>
+                        </a>
+                        
+                        <a href="tel:+96550504886" class="bottom-contact-item phone-item">
+                            <div class="bottom-contact-icon">
+                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <span class="bottom-contact-label" data-en="Call Us" data-ar="اتصل بنا">Call Us</span>
+                            <span class="bottom-contact-value" dir="ltr">+96550504886</span>
+                        </a>
+                        
+                        <a href="mailto: info@egokw.com?subject=Service Inquiry" class="bottom-contact-item email-item">
+                            <div class="bottom-contact-icon">
+                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </div>
+                            <span class="bottom-contact-label" data-en="Email Us" data-ar="راسلنا">Email Us</span>
+                            <span class="bottom-contact-value"> info@egokw.com</span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+        
+        const servicesData = {
+            transport: {
+                titleEn: 'Transportation Services', titleAr: 'خدمات النقل',
+                subtitleEn: 'Global Transportation Solutions', subtitleAr: 'حلول نقل عالمية',
+                services: [
+                    { titleEn: 'Ocean Freight', titleAr: 'الشحن البحري', descEn: 'Cost-effective sea freight with FCL and LCL options for cargo of all sizes', descAr: 'شحن بحري فعال من حيث التكلفة مع خيارات الحاويات الكاملة والجزئية' },
+                    { titleEn: 'Air Freight', titleAr: 'الشحن الجوي', descEn: 'Fast and reliable air cargo services for time-sensitive shipments worldwide', descAr: 'خدمات شحن جوي سريعة وموثوقة للشحنات العاجلة' },
+                    { titleEn: 'Land Transportation', titleAr: 'النقل البري', descEn: 'Efficient overland transport with modern fleet and cross-border expertise', descAr: 'نقل بري فعال بأسطول حديث وخبرة عبر الحدود' }
+                ]
+            },
+            shipping: {
+                titleEn: 'Shipping Services', titleAr: 'خدمات الشحن',
+                subtitleEn: 'Flexible Cargo Solutions', subtitleAr: 'حلول شحن مرنة',
+                services: [
+                    { titleEn: 'Full Container Load (FCL)', titleAr: 'حاويات كاملة', descEn: 'Dedicated containers for your cargo with competitive rates', descAr: 'حاويات مخصصة لبضائعك بأسعار تنافسية' },
+                    { titleEn: 'Less Container Load (LCL)', titleAr: 'شحنات جزئية', descEn: 'Share container space for smaller shipments', descAr: 'مشاركة مساحة الحاوية للشحنات الصغيرة' },
+                    { titleEn: 'Multimodal Transport', titleAr: 'النقل متعدد الوسائط', descEn: 'Seamless combination of sea, air, and land transport', descAr: 'مزيج سلس من النقل البحري والجوي والبري' }
+                ]
+            },
+            warehouse: {
+                titleEn: 'Warehousing & Logistics', titleAr: 'التخزين واللوجستي',
+                subtitleEn: 'Complete Storage Solutions', subtitleAr: 'حلول تخزين متكاملة',
+                services: [
+                    { titleEn: 'Storage & Distribution', titleAr: 'التخزين والتوزيع', descEn: 'Secure warehousing facilities with advanced inventory management', descAr: 'مرافق تخزين آمنة مع إدارة متقدمة للمخزون' },
+                    { titleEn: 'Inventory Management', titleAr: 'إدارة المخزون', descEn: 'Real-time tracking and optimization of your inventory', descAr: 'تتبع وتحسين المخزون في الوقت الفعلي' },
+                    { titleEn: 'Value-Added Services', titleAr: 'خدمات ذات قيمة مضافة', descEn: 'Labeling, packaging, and quality control services', descAr: 'خدمات التصنيف والتعبئة ومراقبة الجودة' }
+                ]
+            },
+            customs: {
+                titleEn: 'Customs Services', titleAr: 'الخدمات الجمركية',
+                subtitleEn: 'Hassle-Free Clearance', subtitleAr: 'تخليص جمركي بدون متاعب',
+                services: [
+                    { titleEn: 'Customs Clearance', titleAr: 'التخليص الجمركي', descEn: 'Expert handling of all customs documentation and procedures', descAr: 'معالجة احترافية لجميع الوثائق والإجراءات الجمركية' },
+                    { titleEn: 'Bonded Warehousing', titleAr: 'المستودعات الجمركية', descEn: 'Secure storage in customs-bonded facilities', descAr: 'تخزين آمن في مرافق جمركية معتمدة' },
+                    { titleEn: 'Trade Compliance', titleAr: 'الامتثال التجاري', descEn: 'Ensuring compliance with international trade regulations', descAr: 'ضمان الامتثال للوائح التجارة الدولية' }
+                ]
+            },
+            door2door: {
+                titleEn: 'Door to Door Service', titleAr: 'خدمة من الباب للباب',
+                subtitleEn: 'Complete End-to-End Solutions', subtitleAr: 'حلول شاملة من البداية للنهاية',
+                services: [
+                    { titleEn: 'Pickup & Delivery', titleAr: 'الاستلام والتوصيل', descEn: 'Direct pickup from origin and delivery to final destination', descAr: 'استلام مباشر من المنشأ وتوصيل للوجهة النهائية' },
+                    { titleEn: 'Last Mile Services', titleAr: 'خدمات الميل الأخير', descEn: 'Reliable final delivery to your customer doorstep', descAr: 'توصيل نهائي موثوق إلى باب العميل' },
+                    { titleEn: 'Full Tracking', titleAr: 'تتبع كامل', descEn: 'Complete visibility of your shipment from start to finish', descAr: 'رؤية كاملة لشحنتك من البداية للنهاية' }
+                ]
+            }
+        };
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.getElementById('hamburgerBtn');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.getElementById('hamburgerBtn');
+            const navbar = document.querySelector('.navbar');
+            if (!navbar.contains(event.target) && menu.classList.contains('active')) {
+                menu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', toggleMenu);
+        }
+
+        function openModal(type) {
+            const modal = document.getElementById('serviceModal');
+            const data = servicesData[type];
+            const isAr = currentLang === 'ar';
+            
+            let html = `
+                <div class="modal-header">
+                    <div class="modal-title">${isAr ? data.titleAr : data.titleEn}</div>
+                    <div class="modal-subtitle">${isAr ? data.subtitleAr : data.subtitleEn}</div>
+                </div>
+                <div class="modal-body">
+                    <ul class="modal-services">
+            `;
+            
+            data.services.forEach(service => {
+                html += `
+                    <li class="modal-service-item">
+                        <div class="modal-service-title">${isAr ? service.titleAr : service.titleEn}</div>
+                        <div class="modal-service-desc">${isAr ? service.descAr : service.descEn}</div>
+                    </li>
+                `;
+            });
+            
+            html += `
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <a href="#bookingForm" class="modal-cta" onclick="closeModal(); document.getElementById('bookingForm').scrollIntoView({behavior: 'smooth'});">
+                        ${isAr ? 'احجز الآن' : 'Book Now'}
+                    </a>
+                </div>
+            `;
+            
+            document.getElementById('modalBody').innerHTML = html;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'serviceModal') {
+                document.getElementById('serviceModal').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            changeLang(currentLang);
+        }
+
+        function changeLang(lang) {
+            const body = document.body;
+            const langText = document.getElementById('langText');
+            currentLang = lang;
+            localStorage.setItem('preferred-lang', lang);
+            if (lang === 'ar') {
+                body.setAttribute('dir', 'rtl');
+                langText.textContent = 'AR';
+            } else {
+                body.setAttribute('dir', 'ltr');
+                langText.textContent = 'EN';
+            }
+            document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+                const text = el.getAttribute('data-' + lang);
+                if (text) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        if (el.placeholder) el.placeholder = text;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                mobile: document.getElementById('mobile').value,
+                service: document.getElementById('service').value,
+                description: document.getElementById('description').value,
+                timestamp: new Date().toISOString()
+            };
+            console.log('Form submitted:', formData);
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('load', function() {
+            const savedLang = localStorage.getItem('preferred-lang');
+            if (savedLang) {
+                changeLang(savedLang);
+            }
+        });
+    </script>
+	<script>
+// Handle scroll from service cards
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('scrollTo') === 'booking-form') {
+    setTimeout(function() {
+        const nameField = document.getElementById('fullName');
+        if (nameField) {
+            const yOffset = -100;
+            const y = nameField.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+            setTimeout(function() {
+                nameField.focus();
+            }, 800);
+        }
+    }, 500);
+}
+</script>
+<script>
+// Auto-fill service and scroll to form when coming from service cards
+window.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.get('scrollTo') === 'booking-form') {
+        setTimeout(function() {
+            // Scroll to name field
+            const nameField = document.getElementById('fullName');
+            if (nameField) {
+                const yOffset = -100;
+                const y = nameField.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({ top: y, behavior: 'smooth' });
+                
+                setTimeout(function() { 
+                    nameField.focus(); 
+                }, 800);
+            }
+            
+            // Auto-fill service dropdown
+            const selectedService = urlParams.get('service');
+            if (selectedService) {
+                const serviceDropdown = document.getElementById('service');
+                if (serviceDropdown) {
+                    // Service mapping for better matching
+                    const serviceMap = {
+                        'Ocean Freight': 'Ocean Freight',
+                        'Air Freight': 'Air Freight',
+                        'Land Transport': 'Land Transport',
+                        'Multimodal Transport': 'Land Transport',
+                        'Customs Clearance': 'Customs Clearance',
+                        'Warehousing': 'Warehousing',
+                        'Door to Door': 'Door to Door',
+                        'Express Delivery': 'Door to Door',
+                        'E-commerce Logistics': 'Door to Door',
+                        'Supply Chain': 'Warehousing',
+                        'Value Added Services': 'Warehousing',
+                        'Packaging Services': 'Warehousing',
+                        'Reverse Logistics': 'Door to Door',
+                        'Tracking Services': 'Door to Door',
+                        'Insurance Services': 'Customs Clearance',
+                        'Cold Chain': 'Ocean Freight',
+                        'Project Cargo': 'Ocean Freight'
+                    };
+                    
+                    // Get the mapped service or use original
+                    const mappedService = serviceMap[selectedService] || selectedService;
+                    
+                    // Set the dropdown value
+                    const options = serviceDropdown.options;
+                    for (let i = 0; i < options.length; i++) {
+                        if (options[i].value === mappedService) {
+                            serviceDropdown.selectedIndex = i;
+                            serviceDropdown.dispatchEvent(new Event('change'));
+                            
+                            // Visual feedback - highlight the field briefly
+                            serviceDropdown.style.background = '#fff3cd';
+                            setTimeout(function() {
+                                serviceDropdown.style.background = '';
+                            }, 2000);
+                            break;
+                        }
+                    }
+                }
+            }
+        }, 600);
+    }
+});
+</script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

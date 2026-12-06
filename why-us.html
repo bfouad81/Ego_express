@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Us - EGO Express</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;} 
+body{font-family:'Arial',sans-serif;background:linear-gradient(180deg,#f8f5f0 0%,#ffffff 100%);overflow-x:hidden;transition:all 0.3s ease;} 
+body[dir="rtl"]{font-family:'Arial','Tajawal',sans-serif;}
+.navbar{position:fixed;top:0;width:100%;padding:18px 50px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);z-index:2000;box-shadow:0 2px 25px rgba(0,0,0,0.08);transition:all 0.3s ease;direction:ltr !important;} 
+body[dir="rtl"] .navbar{direction:ltr !important;}
+.logo-nav{flex-shrink:0;margin-right:40px;} 
+body[dir="rtl"] .logo-nav{margin-right:40px;margin-left:0;} 
+.logo-nav img{height:55px;display:block;transition:transform 0.3s ease;} 
+.logo-nav:hover img{transform:scale(1.05);}
+.nav-center{display:flex;align-items:center;gap:35px;flex:1;white-space:nowrap;} 
+.nav-center a{text-decoration:none;color:#2c2c2c;font-weight:600;font-size:15px;position:relative;padding:8px 0;transition:all 0.3s ease;white-space:nowrap;} 
+.nav-center a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#ff3333,#ff6666);transition:width 0.3s ease;} 
+.nav-center a:hover{color:#ff3333;} 
+.nav-center a:hover::after{width:100%;} 
+.nav-center a.active{color:#ff3333;} 
+.nav-center a.active::after{width:100%;}
+.lang-switcher:hover{transform:scale(1.1);box-shadow:0 6px 25px rgba(255,51,51,0.5);} 
+.lang-switcher{width:50px;height:50px;background:#ff3333;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 20px rgba(255,51,51,0.3);transition:all 0.3s ease;flex-shrink:0;}
+.hamburger,.mobile-menu{display:none;}
+@media (max-width:1024px){.navbar{padding:15px 25px;} .logo-nav{margin-right:0;} body[dir="rtl"] .logo-nav{margin-right:0;} .logo-nav img{height:48px;} .nav-center{display:none;} .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-right:15px;} .mobile-menu{display:block;} .hamburger span{width:28px;height:3px;background:#2c2c2c;border-radius:2px;transition:all 0.3s ease;} .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px,8px);background:#ff3333;} .hamburger.active span:nth-child(2){opacity:0;} .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(8px,-8px);background:#ff3333;} .mobile-menu{position:fixed;top:78px;left:0;right:0;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,0.15);max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.3s ease;opacity:0;z-index:1999;} .mobile-menu.active{max-height:400px;opacity:1;} .mobile-menu a{display:flex;align-items:center;gap:15px;padding:18px 25px;text-decoration:none;color:#2c2c2c;font-weight:600;font-size:16px;border-bottom:1px solid #f0f0f0;transition:all 0.3s ease;} .mobile-menu a:last-child{border-bottom:none;} .mobile-menu a .icon{font-size:22px;} .mobile-menu a:hover,.mobile-menu a.active{background:linear-gradient(90deg,#fff5f5,#fff);color:#ff3333;padding-left:30px;} body[dir="rtl"] .mobile-menu a:hover, body[dir="rtl"] .mobile-menu a.active{padding-left:25px;padding-right:30px;} .mobile-controls{display:flex;align-items:center;gap:0;} .lang-switcher{margin-left:0;}}
+.hero-section{margin-top:90px;padding:60px 60px 40px;text-align:center;} 
+.hero-section h1{font-size:72px;font-weight:900;margin-bottom:20px;} 
+.hero-section h1 .red{color:#FF3333;} 
+.hero-section h1 .black{color:#000;} 
+ @media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 38px;
+    }
+} 
+.hero-section p{font-size:22px;color:#666;margin-bottom:40px;}
+.divider-section{text-align:center;padding:40px 20px;position:relative;} 
+.divider-section::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,#e0e0e0,transparent);} 
+.divider-text{position:relative;display:inline-block;padding:0 30px;background:#f8f5f0;font-size:18px;font-weight:700;color:#666;}
+.content-section{padding:80px 40px;max-width:1200px;margin:0 auto;}
+.premium-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;margin-top:20px;}
+.premium-card{background:linear-gradient(135deg,#fff 0%,#f8f8f8 100%);padding:40px 30px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.08);transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden;border:1px solid rgba(255,51,51,0.1);}
+.premium-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#ff3333,#ff6666);transform:scaleX(0);transition:transform 0.4s ease;}
+.premium-card:hover::before{transform:scaleX(1);}
+.premium-card:hover{transform:translateY(-12px);box-shadow:0 20px 60px rgba(255,51,51,0.2);border-color:#ff3333;}
+.card-icon{width:80px;height:80px;margin:0 auto 25px;background:linear-gradient(135deg,#ff3333,#ff6666);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;transition:all 0.4s ease;box-shadow:0 8px 25px rgba(255,51,51,0.3);}
+.premium-card:hover .card-icon{transform:rotateY(360deg) scale(1.1);box-shadow:0 12px 35px rgba(255,51,51,0.5);}
+.card-title{font-size:28px;font-weight:900;color:#2c2c2c;margin-bottom:15px;transition:color 0.3s ease;}
+.premium-card:hover .card-title{color:#ff3333;}
+.card-description{font-size:16px;color:#666;line-height:1.7;margin-bottom:20px;}
+.card-stat{display:inline-block;background:rgba(255,51,51,0.1);padding:8px 20px;border-radius:25px;font-size:14px;font-weight:700;color:#ff3333;margin-top:10px;}
+@media (max-width:768px){.premium-cards{grid-template-columns:1fr;gap:30px;} .content-section{padding:60px 20px;}}
+.stats-section{padding:60px 20px;background:#fff;text-align:center;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+.stats-box{background:#fff;padding:20px 30px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.05);min-width:140px;}
+.stats-box h3{font-size:32px;color:#ff3333;margin-bottom:5px;}
+.stats-box p{font-size:14px;color:#666;}
+.features-section{padding:60px 20px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;text-align:left;}
+.feature-box{background:#fff;padding:25px 20px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.05);display:flex;flex-direction:column;gap:15px;}
+.feature-box img{width:100%;height:200px;object-fit:cover;border-radius:12px;}
+.feature-box h4{font-size:20px;font-weight:700;color:#2c2c2c;}
+.feature-box p{font-size:14px;color:#666;line-height:1.4;}
+.values-carousel-section{padding:80px 20px;background:linear-gradient(180deg,#f8f5f0 0%,#ffffff 100%);text-align:center;position:relative;}
+.values-carousel-section .section-title{margin-bottom:60px;}
+.values-carousel-section .section-title h1{font-size:56px;font-weight:900;color:#2c2c2c;margin-bottom:15px;}
+.values-carousel-section .section-title h1 .red{color:#ff3333;}
+.values-carousel-section .section-title p{font-size:18px;color:#666;max-width:700px;margin:0 auto;}
+.cards-wrapper{width:100%;height:450px;max-width:1200px;overflow-x:hidden;position:relative;margin:0 auto;}
+.cards{position:absolute;top:30px;left:50%;transform:translateX(-155px);display:flex;flex-direction:row;width:3500px;justify-content:space-between;gap:15px;}
+.card{width:310px;height:350px;border-radius:20px;border:none;font-family:'Arial',sans-serif;letter-spacing:0.5px;cursor:pointer;box-sizing:border-box;color:#fff;position:relative;overflow:hidden;background-size:cover;background-position:center;transition:all 0.3s ease;}
+.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0.7) 100%);z-index:1;transition:all 0.3s ease;}
+.card:hover::before{background:linear-gradient(180deg,rgba(255,51,51,0.4) 0%,rgba(255,51,51,0.8) 100%);}
+.card-content{position:relative;z-index:2;padding:30px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;}
+.card h2{font-size:32px;font-weight:900;margin-bottom:10px;text-shadow:2px 2px 8px rgba(0,0,0,0.5);}
+.card h4{font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:1.5px;opacity:0.9;text-shadow:1px 1px 4px rgba(0,0,0,0.5);}
+.card-badge{position:absolute;top:20px;right:20px;background:#ff3333;color:#fff;padding:8px 18px;border-radius:25px;font-size:12px;font-weight:700;z-index:3;text-transform:uppercase;letter-spacing:1px;}
+.cards-wrapper::after{content:'';display:block;position:absolute;top:0;width:100%;max-width:1200px;height:100%;background:linear-gradient(90deg,#f8f5f0 0%,#ffffff00 25%,#ffffff00 75%,#f8f5f0 100%);pointer-events:none;z-index:10;}
+.arrow-btn{width:60px;height:60px;background:#fff;border-radius:50%;border:none;box-shadow:0 8px 15px rgba(255,51,51,0.25);position:absolute;top:50%;left:30px;transform:translateY(-50%);z-index:1000;cursor:pointer;transition:all 0.3s ease;}
+.arrow-btn:hover{background:#ff3333;box-shadow:0 12px 25px rgba(255,51,51,0.4);transform:translateY(-50%) scale(1.1);}
+.arrow-btn-next{left:auto;right:30px;}
+.arrow-btn svg{fill:#ff3333;position:absolute;height:50%;left:50%;top:50%;transform:translate(-60%,-50%);transition:all 0.3s ease;}
+.arrow-btn:hover svg{fill:#fff;}
+.arrow-btn-next svg{transform:translate(-40%,-50%);}
+.arrow-btn:hover.arrow-btn-next svg{transform:translate(-40%,-50%);}
+@media (max-width:768px){.cards-wrapper{height:380px;} .card{width:260px;height:320px;} .values-carousel-section .section-title h1{font-size:42px;} .arrow-btn{width:50px;height:50px;left:15px;} .arrow-btn-next{right:15px;} .cards{transform:translateX(-130px);}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<section class="hero-section">
+<h1><span class="red" data-en="Why" data-ar="لماذا">Why</span> <span class="black"><span data-en="Choose" data-ar="نختار">Choose</span> <span class="red" data-en="EGO" data-ar="إيجو">EGO</span> <span data-en="Express?" data-ar="إكسبريس؟">Express?</span></span></h1>
+<p data-en="We're more than a logistics company – we're your trusted partner in global trade, committed to delivering excellence every step of the way." data-ar="نحن أكثر من شركة لوجستية – نحن شريكك الموثوق في التجارة العالمية، ملتزمون بتقديم التميز في كل خطوة.">We're more than a logistics company – we're your trusted partner in global trade, committed to delivering excellence every step of the way.</p>
+</section>
+<section class="stats-section">
+<div class="stats-box"><h3>99%</h3><p>ON-TIME DELIVERY</p></div>
+<div class="stats-box"><h3>24/7</h3><p>CUSTOMER SUPPORT</p></div>
+<div class="stats-box"><h3>1000+</h3><p>HAPPY CLIENTS</p></div>
+<div class="stats-box"><h3>50+</h3><p>COUNTRIES SERVED</p></div>
+</section>
+<section class="features-section">
+<div class="feature-box">
+<img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt="Speed & Efficiency"/>
+<h4 data-en="Speed & Efficiency" data-ar="السرعة والكفاءة">Speed & Efficiency</h4>
+<p data-en="Optimized routes ensure faster delivery with minimal delays." data-ar="طرق محسّنة تضمن التسليم بشكل أسرع وبأقل تأخير.">Optimized routes ensure faster delivery with minimal delays.</p>
+</div>
+<div class="feature-box">
+<img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&q=80" alt="Security First"/>
+<h4 data-en="Security First" data-ar="الأمان أولاً">Security First</h4>
+<p data-en="Your cargo's safety is our priority with insurance and tracking." data-ar="سلامة شحنتك هي أولويتنا مع التأمين والتتبع.">Your cargo's safety is our priority with insurance and tracking.</p>
+</div>
+<div class="feature-box">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80" alt="Premium Service"/>
+<h4 data-en="Premium Service" data-ar="خدمة مميزة">Premium Service</h4>
+<p data-en="We handle every shipment with utmost care and attention." data-ar="نحن نتعامل مع كل شحنة بأقصى قدر من العناية والاهتمام.">We handle every shipment with utmost care and attention.</p>
+</div>
+<div class="feature-box">
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80" alt="Real-Time Tracking"/>
+<h4 data-en="Real-Time Tracking" data-ar="التتبع الفوري">Real-Time Tracking</h4>
+<p data-en="Stay updated 24/7 with advanced tracking systems." data-ar="ابقَ على اطلاع دائم على مدار الساعة باستخدام أنظمة التتبع المتقدمة.">Stay updated 24/7 with advanced tracking systems.</p>
+</div>
+<div class="feature-box">
+<img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&q=80" alt="Transparent Pricing"/>
+<h4 data-en="Transparent Pricing" data-ar="أسعار شفافة">Transparent Pricing</h4>
+<p data-en="No hidden fees. Know exactly what you're paying for." data-ar="لا توجد رسوم خفية. اعرف بالضبط ما الذي تدفع مقابله.">No hidden fees. Know exactly what you're paying for.</p>
+</div>
+<div class="feature-box">
+<img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=400&q=80" alt="Global Network"/>
+<h4 data-en="Global Network" data-ar="شبكة عالمية">Global Network</h4>
+<p data-en="With partners in 50+ countries, we ensure smooth shipments worldwide." data-ar="مع شركاء في أكثر من 50 دولة، نضمن شحنات سلسة عالميًا.">With partners in 50+ countries, we ensure smooth shipments worldwide.</p>
+</div>
+</section>
+<section class="values-carousel-section">
+<div class="section-title">
+<h1><span data-en="Our" data-ar="قيمنا">Our</span> <span class="red" data-en="Values" data-ar="الأساسية">Values</span></h1>
+<p data-en="The principles that guide everything we do" data-ar="المبادئ التي توجه كل ما نقوم به">The principles that guide everything we do</p>
+</div>
+<div class='cards-wrapper'>
+<div class='cards'>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="99% Success" data-ar="99% نجاح">99% نجاح</span>
+<div class="card-content">
+<h2 data-en="Reliability" data-ar="الموثوقية">الموثوقية</h2>
+<h4 data-en="On-time, Every time" data-ar="في الوقت المحدد دائماً">Reliability</h4>
+</div>
+</button>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="Full Transparency" data-ar="شفافية كاملة">شفافية كاملة</span>
+<div class="card-content">
+<h2 data-en="Integrity" data-ar="النزاهة">النزاهة</h2>
+<h4 data-en="Honesty in Everything" data-ar="الصدق في كل شيء">Integrity</h4>
+</div>
+</button>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="AI Technology" data-ar="تقنية AI">تقنية AI</span>
+<div class="card-content">
+<h2 data-en="Innovation" data-ar="الابتكار">الابتكار</h2>
+<h4 data-en="Smart Solutions" data-ar="حلول ذكية">Innovation</h4>
+</div>
+</button>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="Maximum Care" data-ar="أقصى عناية">أقصى عناية</span>
+<div class="card-content">
+<h2 data-en="Care" data-ar="العناية">العناية</h2>
+<h4 data-en="Every Shipment Matters" data-ar="كل شحنة مهمة">Care</h4>
+</div>
+</button>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="24/7 Support" data-ar="24/7 دعم">24/7 دعم</span>
+<div class="card-content">
+<h2 data-en="Customer Focus" data-ar="التركيز على العميل">التركيز على العميل</h2>
+<h4 data-en="Always Here for You" data-ar="دائماً معك">Customer Focus</h4>
+</div>
+</button>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="50+ Countries" data-ar="50+ دولة">50+ دولة</span>
+<div class="card-content">
+<h2 data-en="Global Reach" data-ar="الانتشار العالمي">الانتشار العالمي</h2>
+<h4 data-en="Worldwide Coverage" data-ar="تغطية عالمية">Global Reach</h4>
+</div>
+</button>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="Advanced Protection" data-ar="حماية متقدمة">حماية متقدمة</span>
+<div class="card-content">
+<h2 data-en="Security" data-ar="الأمان">الأمان</h2>
+<h4 data-en="Protected & Insured" data-ar="محمي ومؤمن">Security</h4>
+</div>
+</button>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="Fast Delivery" data-ar="تسليم سريع">تسليم سريع</span>
+<div class="card-content">
+<h2 data-en="Efficiency" data-ar="الكفاءة">الكفاءة</h2>
+<h4 data-en="Optimized Routes" data-ar="مسارات محسنة">Efficiency</h4>
+</div>
+</button>
+<button class='card' style='background-image:url(https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&q=80);' tabindex="-1">
+<span class="card-badge" data-en="Premium Standards" data-ar="معايير ممتازة">معايير ممتازة</span>
+<div class="card-content">
+<h2 data-en="Premium Quality" data-ar="الجودة">الجودة</h2>
+<h4 data-en="Excellence Always" data-ar="التميز دائماً">Premium Quality</h4>
+</div>
+</button>
+</div>
+<button class="arrow-btn arrow-btn-prev" tabindex="0">
+<svg viewBox="0 0 256 512"><path d="M31.7 239l136-136c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9L127.9 256l96.4 96.4c9.4 9.4 9.4 24.6 0 33.9L201.7 409c-9.4 9.4-24.6 9.4-33.9 0l-136-136c-9.5-9.4-9.5-24.6-.1-34z"/></svg>
+</button>
+<button class="arrow-btn arrow-btn-next" tabindex="0">
+<svg viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"/></svg>
+</button>
+</div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){const savedLang=localStorage.getItem('preferred-lang')||'en';const dir=savedLang==='ar'?'rtl':'ltr';document.documentElement.setAttribute('dir',dir);document.body.setAttribute('dir',dir);})();
+function toggleMenu(){const menu=document.getElementById('mobileMenu');const hamburger=document.getElementById('hamburgerBtn');menu.classList.toggle('active');hamburger.classList.toggle('active');}
+document.addEventListener('click',function(event){const menu=document.getElementById('mobileMenu');const hamburger=document.getElementById('hamburgerBtn');const navbar=document.querySelector('.navbar');if(!navbar.contains(event.target)&&menu.classList.contains('active')){menu.classList.remove('active');hamburger.classList.remove('active');}});
+const hamburgerBtn=document.getElementById('hamburgerBtn');if(hamburgerBtn){hamburgerBtn.addEventListener('click',toggleMenu);}
+function toggleLanguage(){const lang=localStorage.getItem('preferred-lang')==='ar'?'en':'ar';changeLang(lang);}
+function changeLang(lang){const body=document.body;const html=document.documentElement;const langText=document.getElementById('langText');localStorage.setItem('preferred-lang',lang);const dir=lang==='ar'?'rtl':'ltr';const langDisplay=lang==='ar'?'AR':'EN';html.setAttribute('dir',dir);body.setAttribute('dir',dir);if(langText)langText.textContent=langDisplay;document.querySelectorAll('[data-'+lang+']').forEach(el=>{const text=el.getAttribute('data-'+lang);if(text)el.textContent=text;});}
+window.addEventListener('DOMContentLoaded',function(){const savedLang=localStorage.getItem('preferred-lang')||'en';changeLang(savedLang);});
+const arrowBtns=document.querySelectorAll(".arrow-btn");const cardBtns=document.querySelectorAll(".card");let currentCard=4;let dir=1;moveCards();arrowBtns.forEach((btn,i)=>{btn.onpointerenter=(e)=>gsap.to(btn,{ease:"expo","box-shadow":"0 6px 12px rgba(255,51,51,0.35)"});btn.onpointerleave=(e)=>gsap.to(btn,{ease:"expo","box-shadow":"0 8px 15px rgba(255,51,51,0.25)"});btn.onclick=(e)=>{dir=i==0?1:-1;if(i==0){currentCard--;currentCard=Math.max(0,currentCard);}else{currentCard++;currentCard=Math.min(8,currentCard);}moveCards(0.75);};});cardBtns.forEach((btn,i)=>{btn.onpointerenter=(e)=>gsap.to(btn,{ease:"power3",overwrite:"auto","box-shadow":()=>i==currentCard?"0 15px 35px rgba(255,51,51,0.4)":"0 12px 25px rgba(0,0,0,0.3)"});btn.onpointerleave=(e)=>gsap.to(btn,{ease:"power3",overwrite:"auto","box-shadow":()=>i==currentCard?"0 15px 35px rgba(255,51,51,0.4)":"0 6px 15px rgba(0,0,0,0.2)"});btn.onclick=(e)=>{dir=i<currentCard?1:-1;currentCard=i;moveCards(0.75);};});
+function moveCards(dur=0){gsap.timeline({defaults:{duration:dur,ease:"power3",stagger:{each:-0.03*dir}}}).to(".card",{x:-325*currentCard,y:(i)=>(i==currentCard?0:20),height:(i)=>(i==currentCard?370:330),width:(i)=>(i==currentCard?330:290),ease:"elastic.out(0.5)"},0).to(".card",{cursor:(i)=>(i==currentCard?"default":"pointer"),"box-shadow":(i)=>i==currentCard?"0 15px 35px rgba(255,51,51,0.4)":"0 6px 15px rgba(0,0,0,0.2)",border:(i)=>(i==currentCard?"3px solid #ff3333":"0px solid #fff"),ease:"expo"},0).to(".card::before",{background:(i)=>i==currentCard?"linear-gradient(180deg,rgba(255,51,51,0.3) 0%,rgba(255,51,51,0.75) 100%)":"linear-gradient(180deg,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0.7) 100%)"},0).to(".arrow-btn-prev",{autoAlpha:currentCard==0?0:1},0).to(".arrow-btn-next",{autoAlpha:currentCard==8?0:1},0).to(".card h4",{y:(i)=>(i==currentCard?0:8),opacity:(i)=>(i==currentCard?1:0.8),scale:(i)=>(i==currentCard?1.1:1)},0).to(".card h2",{scale:(i)=>(i==currentCard?1.15:1),y:(i)=>(i==currentCard?-5:0)},0).to(".card-badge",{scale:(i)=>(i==currentCard?1.1:0.9),opacity:(i)=>(i==currentCard?1:0.85)},0);}
+</script>
+
+<section class="content-section">
+<div class="premium-cards">
+
+  <div class="premium-card">
+    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+    <h3 class="card-title" data-en="Reliable & Efficient" data-ar="موثوق وفعال">Reliable & Efficient</h3>
+    <p class="card-description" data-en="We provide end-to-end logistics solutions with exceptional customer service and transparent pricing." data-ar="نقدم حلول لوجستية شاملة مع خدمة عملاء استثنائية وتسعير شفاف.">We provide end-to-end logistics solutions with exceptional customer service and transparent pricing.</p>
+    <span class="card-stat" data-en="99% Success Rate" data-ar="99٪ معدل نجاح">99% Success Rate</span>
+  </div>
+
+  <div class="premium-card">
+    <div class="card-icon"><i class="fas fa-globe-americas"></i></div>
+    <h3 class="card-title" data-en="Global Reach" data-ar="انتشار عالمي">Global Reach</h3>
+    <p class="card-description" data-en="Our network spans across continents, ensuring timely delivery and smooth operations worldwide." data-ar="شبكتنا تمتد عبر القارات لضمان التسليم في الوقت المناسب وسير العمليات بسلاسة عالميًا.">Our network spans across continents, ensuring timely delivery and smooth operations worldwide.</p>
+    <span class="card-stat" data-en="50+ Countries" data-ar="50+ دولة">50+ Countries</span>
+  </div>
+
+  <div class="premium-card">
+    <div class="card-icon"><i class="fas fa-brain"></i></div>
+    <h3 class="card-title" data-en="AI-Powered Technology" data-ar="تقنية الذكاء الاصطناعي">AI-Powered Technology</h3>
+    <p class="card-description" data-en="We leverage artificial intelligence and machine learning to optimize routes, predict delivery times, and enhance operational efficiency." data-ar="نستخدم الذكاء الاصطناعي والتعلم الآلي لتحسين المسارات والتنبؤ بأوقات التسليم وتعزيز الكفاءة التشغيلية.">We leverage artificial intelligence and machine learning to optimize routes, predict delivery times, and enhance operational efficiency.</p>
+    <span class="card-stat" data-en="AI-Powered Systems" data-ar="أنظمة ذكاء اصطناعي">AI-Powered Systems</span>
+  </div>
+
+</div>
+</section>
+
+<script>
+// تطبيق اللغة المحفوظة فوراً قبل تحميل الصفحة
+(function() {
+  const savedLang = localStorage.getItem('preferred-lang') || 'en';
+  const dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.setAttribute('dir', dir);
+  document.body.setAttribute('dir', dir);
+})();
+
+function toggleMenu(){
+  const menu=document.getElementById('mobileMenu');
+  const hamburger=document.getElementById('hamburgerBtn');
+  menu.classList.toggle('active');
+  hamburger.classList.toggle('active');
+} 
+
+document.addEventListener('click',function(event){
+  const menu=document.getElementById('mobileMenu');
+  const hamburger=document.getElementById('hamburgerBtn');
+  const navbar=document.querySelector('.navbar');
+  if(!navbar.contains(event.target)&&menu.classList.contains('active')){
+    menu.classList.remove('active');
+    hamburger.classList.remove('active');
+  }
+}); 
+
+const hamburgerBtn=document.getElementById('hamburgerBtn');
+if(hamburgerBtn){hamburgerBtn.addEventListener('click',toggleMenu);}
+
+function toggleLanguage() {
+    const lang = localStorage.getItem('preferred-lang') === 'ar' ? 'en' : 'ar';
+    changeLang(lang);
+}
+
+function changeLang(lang) {
+    const body = document.body;
+    const html = document.documentElement;
+    const langText = document.getElementById('langText');
+    
+    localStorage.setItem('preferred-lang', lang);
+    
+    const dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const langDisplay = lang === 'ar' ? 'AR' : 'EN';
+    
+    html.setAttribute('dir', dir);
+    body.setAttribute('dir', dir);
+    if(langText) langText.textContent = langDisplay;
+    
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        const text = el.getAttribute('data-' + lang);
+        if (text) el.textContent = text;
+    });
+}
+
+function toggleFAQ(element) {
+    const wasActive = element.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+    if (!wasActive) element.classList.add('active');
+}
+
+function showCategory(category) {
+    document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+    event.target.closest('.category-card').classList.add('active');
+    document.querySelectorAll('.faq-category').forEach(cat => cat.style.display = 'none');
+    document.getElementById(category).style.display = 'block';
+}
+
+// تحميل اللغة عند فتح الصفحة
+window.addEventListener('DOMContentLoaded', function() {
+    const savedLang = localStorage.getItem('preferred-lang') || 'en';
+    changeLang(savedLang);
+});
+</script>
+
+<script src="header.js"></script>
+<script src="footer.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - EGO Express</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; overflow-x: hidden; background: #ffffff; transition: all 0.3s ease; }
+        body[dir="rtl"] { font-family: 'Arial', 'Tajawal', sans-serif; }
+
+        /* Navbar */
+        .navbar{position:fixed;top:0;width:100%;padding:18px 50px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);z-index:2000;box-shadow:0 2px 25px rgba(0,0,0,0.08);transition:all 0.3s ease;direction:ltr !important;} 
+        body[dir="rtl"] .navbar{direction:ltr !important;}
+        .logo-nav{flex-shrink:0;margin-right:40px;} 
+        body[dir="rtl"] .logo-nav{margin-right:40px;margin-left:0;} 
+        .logo-nav img{height:55px;display:block;transition:transform 0.3s ease;} 
+        .logo-nav:hover img{transform:scale(1.05);}
+        .nav-center{display:flex;align-items:center;gap:35px;flex:1;white-space:nowrap;} 
+        .nav-center a{text-decoration:none;color:#2c2c2c;font-weight:600;font-size:15px;position:relative;padding:8px 0;transition:all 0.3s ease;white-space:nowrap;} 
+        .nav-center a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#ff3333,#ff6666);transition:width 0.3s ease;} 
+        .nav-center a:hover{color:#ff3333;} 
+        .nav-center a:hover::after{width:100%;} 
+        .nav-center a.active{color:#ff3333;} 
+        .nav-center a.active::after{width:100%;}
+        .lang-switcher:hover{transform:scale(1.1);box-shadow:0 6px 25px rgba(255,51,51,0.5);} 
+        .lang-switcher{width:50px;height:50px;background:#ff3333;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 20px rgba(255,51,51,0.3);transition:all 0.3s ease;flex-shrink:0;}
+        .hamburger,.mobile-menu{display:none;}
+        @media (max-width:1024px){
+          .navbar{padding:15px 25px;} 
+          .logo-nav{margin-right:0;} 
+          body[dir="rtl"] .logo-nav{margin-right:0;} 
+          .logo-nav img{height:48px;} 
+          .nav-center{display:none;} 
+          .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-right:15px;} 
+          .mobile-menu{display:block;} 
+          .hamburger span{width:28px;height:3px;background:#2c2c2c;border-radius:2px;transition:all 0.3s ease;} 
+          .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px,8px);background:#ff3333;} 
+          .hamburger.active span:nth-child(2){opacity:0;} 
+          .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(8px,-8px);background:#ff3333;} 
+          .mobile-menu{position:fixed;top:78px;left:0;right:0;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,0.15);max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.3s ease;opacity:0;z-index:1999;} 
+          .mobile-menu.active{max-height:400px;opacity:1;} 
+          .mobile-menu a{display:flex;align-items:center;gap:15px;padding:18px 25px;text-decoration:none;color:#2c2c2c;font-weight:600;font-size:16px;border-bottom:1px solid #f0f0f0;transition:all 0.3s ease;} 
+          .mobile-menu a:last-child{border-bottom:none;} 
+          .mobile-menu a .icon{font-size:22px;} 
+          .mobile-menu a:hover,.mobile-menu a.active{background:linear-gradient(90deg,#fff5f5,#fff);color:#ff3333;padding-left:30px;} 
+          body[dir="rtl"] .mobile-menu a:hover, body[dir="rtl"] .mobile-menu a.active{padding-left:25px;padding-right:30px;} 
+          .mobile-controls{display:flex;align-items:center;gap:0;} 
+          .lang-switcher{margin-left:0;}
+        }
+
+        /* Hero Section */
+        .hero-section { margin-top: 90px; padding: 60px 60px 40px; background: linear-gradient(180deg, #f8f5f0 0%, #ffffff 100%); text-align: center; }
+        .hero-content { max-width: 900px; margin: 0 auto; }
+        .hero-content h1 { font-size: 72px; font-weight: 900; margin-bottom: 20px; line-height: 1.2; }
+        .hero-content h1 .red { color: #FF3333; }
+        .hero-content h1 .black { color: #000; }
+        .hero-content p { font-size: 22px; color: #666; max-width: 700px; margin: 0 auto; margin-bottom: 40px; }
+
+        /* Categories */
+        .categories-section { padding: 40px 60px 40px; background: linear-gradient(180deg, #f8f5f0 0%, #ffffff 100%); }
+        .categories-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .category-card { background: white; padding: 0; border-radius: 15px; text-align: center; cursor: pointer; transition: all 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.08); overflow: hidden; position: relative; border: 3px solid transparent; }
+        .category-card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(255, 51, 51, 0.15); }
+        .category-card.active { border-color: #FF3333; }
+        .category-icon { width: 100%; height: 180px; object-fit: cover; display: block; transition: transform 0.3s; }
+        .category-card:hover .category-icon { transform: scale(1.05); }
+        .category-card.active .category-icon { filter: brightness(0.7); }
+        .category-info { padding: 20px; background: white; position: relative; z-index: 2; }
+        .category-title { font-size: 20px; font-weight: 700; color: #333; }
+        .category-card.active .category-title { color: #FF3333; }
+        .category-count { font-size: 14px; color: #666; margin-top: 5px; }
+        .category-card.active .category-count { color: #FF3333; }
+
+        /* Search Box - تحت التصنيفات مباشرة */
+        .search-section { padding: 0 60px 30px; background: linear-gradient(180deg, #f8f5f0 0%, #ffffff 100%); }
+        .search-container { max-width: 800px; margin: 0 auto; background: white; border-radius: 60px; padding: 10px; box-shadow: 0 15px 50px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px; direction: ltr !important; }
+        .search-icon { font-size: 24px; color: #FF3333; margin-left: 20px !important; margin-right: 0 !important; }
+        .search-input { flex: 1; border: none; outline: none; font-size: 18px; padding: 15px 10px; font-family: inherit; direction: ltr !important; text-align: left !important; }
+        body[dir="rtl"] .search-input { direction: ltr !important; text-align: left !important; }
+        .search-input::placeholder { color: #999; }
+
+        /* Search Results Message */
+        .search-message { max-width: 900px; margin: 20px auto; padding: 20px; background: #fff5f5; border-left: 4px solid #FF3333; border-radius: 10px; display: none; }
+        body[dir="rtl"] .search-message { border-left: none; border-right: 4px solid #FF3333; }
+        .search-message.active { display: block; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .search-message p { color: #FF3333; font-weight: 600; font-size: 16px; margin: 0; }
+
+        /* FAQ Section */
+        .faq-section { padding: 0 60px 80px; background: white; }
+        .faq-container { max-width: 900px; margin: 0 auto; }
+        .faq-category-title { font-size: 36px; font-weight: 900; color: #2c2c2c; margin-bottom: 40px; text-align: center; }
+        .faq-category-title .red { color: #FF3333; }
+        .faq-item { background: white; border: 2px solid #e0e0e0; border-radius: 15px; margin-bottom: 20px; overflow: hidden; transition: all 0.3s; transform-origin: top; }
+        .faq-item.hidden { display: none; }
+        .faq-item.highlight { border-color: #FF3333; background: #fff5f5; animation: highlightPulse 0.5s ease; }
+        @keyframes highlightPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        .faq-item:hover { border-color: #FF3333; }
+        .faq-item.active { border-color: #FF3333; box-shadow: 0 5px 20px rgba(255, 51, 51, 0.1); animation: expandFAQ 0.3s ease; }
+        @keyframes expandFAQ { 0% { transform: scale(0.98); } 50% { transform: scale(1.01); } 100% { transform: scale(1); } }
+        .faq-question { padding: 25px 30px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; transition: background 0.3s; }
+        body[dir="rtl"] .faq-question { flex-direction: row-reverse; }
+        .faq-item:hover .faq-question { background: #fff5f5; }
+        .faq-question h3 { font-size: 20px; font-weight: 700; color: #333; flex: 1; text-align: left; }
+        body[dir="rtl"] .faq-question h3 { text-align: right; }
+        .faq-icon { font-size: 24px; color: #FF3333; font-weight: 900; transition: transform 0.3s; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 30px 25px; }
+        .faq-answer p { font-size: 17px; color: #666; line-height: 1.7; margin-bottom: 15px; text-align: left; }
+        body[dir="rtl"] .faq-answer p { text-align: right; }
+        .faq-answer p:last-child { margin-bottom: 0; }
+
+        /* CTA Section */
+        .cta-section { padding: 80px 60px; background: linear-gradient(180deg, #f8f5f0 0%, #ffffff 100%); text-align: center; }
+        .cta-content { max-width: 800px; margin: 0 auto; background: white; padding: 60px 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .cta-content h2 { font-size: 42px; font-weight: 900; color: #333; margin-bottom: 20px; line-height: 1.2; }
+        .cta-content h2 .red { color: #FF3333; }
+        .cta-content p { font-size: 18px; color: #666; margin-bottom: 35px; }
+        .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-cta { display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #FF3333 0%, #cc0000 100%); color: white; font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 50px; transition: all 0.3s; box-shadow: 0 5px 20px rgba(255, 51, 51, 0.3); }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 51, 51, 0.4); }
+        .btn-secondary { display: inline-block; padding: 16px 40px; background: white; color: #333; font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 50px; border: 2px solid #e0e0e0; transition: all 0.3s; }
+        .btn-secondary:hover { border-color: #FF3333; color: #FF3333; transform: translateY(-3px); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section { padding: 60px 20px; margin-top: 70px; }
+            .hero-content h1 { font-size: 38px; }
+            .hero-content p { font-size: 16px; }
+            .search-section { padding: 0 20px 20px; }
+            .categories-section, .faq-section, .cta-section { padding: 50px 20px; }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .faq-category-title { font-size: 28px; }
+            .faq-question h3 { font-size: 17px; }
+            .cta-content h2 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body dir="ltr">
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1><span class="red" data-en="Frequently Asked" data-ar="الأسئلة">Frequently Asked</span> <span class="black" data-en="Questions" data-ar="الشائعة">Questions</span></h1>
+            <p data-en="Find quick answers to common questions about shipping, pricing, and our services." data-ar="ابحث عن إجابات سريعة للأسئلة الشائعة حول الشحن والأسعار وخدماتنا.">Find quick answers to common questions about shipping, pricing, and our services.</p>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="categories-grid">
+            <div class="category-card active" onclick="showCategory('general')">
+                <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=500&h=300&fit=crop" alt="General" class="category-icon">
+                <div class="category-info">
+                    <div class="category-title" data-en="General" data-ar="عام">General</div>
+                    <div class="category-count" data-en="5 questions" data-ar="5 أسئلة">5 questions</div>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategory('shipping')">
+                <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=500&h=300&fit=crop" alt="Shipping" class="category-icon">
+                <div class="category-info">
+                    <div class="category-title" data-en="Shipping" data-ar="الشحن">Shipping</div>
+                    <div class="category-count" data-en="5 questions" data-ar="5 أسئلة">5 questions</div>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategory('pricing')">
+                <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=500&h=300&fit=crop" alt="Pricing" class="category-icon">
+                <div class="category-info">
+                    <div class="category-title" data-en="Pricing" data-ar="الأسعار">Pricing</div>
+                    <div class="category-count" data-en="5 questions" data-ar="5 أسئلة">5 questions</div>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategory('customs')">
+                <img src="https://i.pinimg.com/1200x/02/a7/3f/02a73f0def2b2d117becdf7c7b75bc78.jpg" alt="Customs" class="category-icon">
+                <div class="category-info">
+                    <div class="category-title" data-en="Customs" data-ar="الجمارك">Customs</div>
+                    <div class="category-count" data-en="5 questions" data-ar="5 أسئلة">5 questions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" data-placeholder-en="Search for answers..." data-placeholder-ar="ابحث عن إجابات..." placeholder="Search for answers...">
+        </div>
+        <div class="search-message" id="searchMessage">
+            <p id="searchMessageText"></p>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="faq-container">
+            <div class="faq-category" id="general">
+                <h2 class="faq-category-title"><span class="red" data-en="General" data-ar="عامة">General</span> <span data-en="Questions" data-ar="أسئلة">Questions</span></h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="ego express company about what is freight forwarding logistics door-to-door">
+                    <div class="faq-question">
+                        <h3 data-en="What is EGO Express?" data-ar="ما هو إيجو إكسبريس؟">What is EGO Express?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="EGO Express is a premier freight forwarding and logistics company specializing in door-to-door cargo transport between the UAE, Kuwait, and expanding to other regions." data-ar="إيجو إكسبريس هي شركة رائدة في مجال الشحن واللوجستيات متخصصة في نقل البضائع من الباب إلى الباب بين الإمارات والكويت.">EGO Express is a premier freight forwarding and logistics company specializing in door-to-door cargo transport between the UAE, Kuwait, and expanding to other regions.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="track tracking shipment cargo number real-time follow monitor">
+                    <div class="faq-question">
+                        <h3 data-en="Can I track my shipment?" data-ar="هل يمكنني تتبع شحنتي؟">Can I track my shipment?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Yes! You'll receive a tracking number once your shipment is picked up. You can track your cargo in real-time through our system." data-ar="نعم! ستتلقى رقم تتبع بمجرد استلام شحنتك. يمكنك تتبع بضاعتك في الوقت الفعلي من خلال نظامنا.">Yes! You'll receive a tracking number once your shipment is picked up. You can track your cargo in real-time through our system.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="areas serve countries locations cities uae kuwait dubai">
+                    <div class="faq-question">
+                        <h3 data-en="What areas do you serve?" data-ar="ما هي المناطق التي تخدمونها؟">What areas do you serve?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="We currently serve UAE and Kuwait with door-to-door services, and we're expanding to additional Gulf countries and international destinations." data-ar="نقدم حاليًا خدمات من الباب إلى الباب في الإمارات والكويت، ونتوسع إلى دول خليجية إضافية ووجهات دولية.">We currently serve UAE and Kuwait with door-to-door services, and we're expanding to additional Gulf countries and international destinations.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="types cargo goods items personal commercial electronics furniture">
+                    <div class="faq-question">
+                        <h3 data-en="What types of cargo do you handle?" data-ar="ما هي أنواع البضائع التي تتعاملون معها؟">What types of cargo do you handle?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="We handle various types of cargo including personal effects, commercial goods, electronics, furniture, and more. Some items may have restrictions or require special handling." data-ar="نتعامل مع أنواع مختلفة من البضائع بما في ذلك المتعلقات الشخصية والبضائع التجارية والإلكترونيات والأثاث والمزيد. قد يكون لبعض العناصر قيود أو تتطلب معالجة خاصة.">We handle various types of cargo including personal effects, commercial goods, electronics, furniture, and more. Some items may have restrictions or require special handling.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="contact support customer service phone email whatsapp help">
+                    <div class="faq-question">
+                        <h3 data-en="How can I contact customer support?" data-ar="كيف يمكنني الاتصال بخدمة العملاء؟">How can I contact customer support?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="You can reach our customer support team via phone, email, or WhatsApp. Visit our 'Contact Us' page for all contact details and business hours." data-ar="يمكنك التواصل مع فريق خدمة العملاء عبر الهاتف أو البريد الإلكتروني أو واتساب. قم بزيارة صفحة 'اتصل بنا' للحصول على جميع تفاصيل الاتصال وساعات العمل.">You can reach our customer support team via phone, email, or WhatsApp. Visit our 'Contact Us' page for all contact details and business hours.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category" id="shipping" style="display:none;">
+                <h2 class="faq-category-title"><span class="red" data-en="Shipping" data-ar="الشحن">Shipping</span> <span data-en="Questions" data-ar="أسئلة">Questions</span></h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="delivery time duration how long take days shipping speed">
+                    <div class="faq-question">
+                        <h3 data-en="How long does shipping take?" data-ar="كم تستغرق عملية الشحن؟">How long does shipping take?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Delivery times vary by destination. Typically, UAE to Kuwait takes 3-5 business days. We'll provide an estimated delivery date when you book your shipment." data-ar="تختلف أوقات التسليم حسب الوجهة. عادة، يستغرق الشحن من الإمارات إلى الكويت من 3 إلى 5 أيام عمل. سنوفر تاريخ تسليم تقديري عند حجز شحنتك.">Delivery times vary by destination. Typically, UAE to Kuwait takes 3-5 business days. We'll provide an estimated delivery date when you book your shipment.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="pickup collection door schedule collect from home">
+                    <div class="faq-question">
+                        <h3 data-en="Do you offer pickup services?" data-ar="هل تقدمون خدمات الاستلام؟">Do you offer pickup services?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Yes! We offer door-to-door service including pickup from your location and delivery to the destination address. Schedule a pickup when booking your shipment." data-ar="نعم! نقدم خدمة من الباب إلى الباب بما في ذلك الاستلام من موقعك والتسليم إلى عنوان الوجهة. حدد موعد الاستلام عند حجز شحنتك.">Yes! We offer door-to-door service including pickup from your location and delivery to the destination address. Schedule a pickup when booking your shipment.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="packaging packing box boxes wrap protect bubble required">
+                    <div class="faq-question">
+                        <h3 data-en="What packaging is required?" data-ar="ما هي متطلبات التغليف؟">What packaging is required?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Items should be properly packed in sturdy boxes with adequate cushioning. We also offer professional packing services if needed. Fragile items require special packaging." data-ar="يجب تعبئة العناصر بشكل صحيح في صناديق متينة مع توسيد كافٍ. نقدم أيضًا خدمات تعبئة احترافية إذا لزم الأمر. تتطلب العناصر الهشة تغليفًا خاصًا.">Items should be properly packed in sturdy boxes with adequate cushioning. We also offer professional packing services if needed. Fragile items require special packaging.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="weight size limits dimensions maximum heavy oversize large">
+                    <div class="faq-question">
+                        <h3 data-en="What are the weight and size limits?" data-ar="ما هي حدود الوزن والحجم؟">What are the weight and size limits?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="We can handle shipments of various sizes. For oversized or overweight cargo, please contact us for a custom quote and special handling arrangements." data-ar="يمكننا التعامل مع الشحنات بأحجام مختلفة. للبضائع كبيرة الحجم أو الوزن الزائد، يرجى الاتصال بنا للحصول على عرض أسعار مخصص وترتيبات معالجة خاصة.">We can handle shipments of various sizes. For oversized or overweight cargo, please contact us for a custom quote and special handling arrangements.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="fragile breakable delicate glass protect care handle">
+                    <div class="faq-question">
+                        <h3 data-en="Can I ship fragile items?" data-ar="هل يمكنني شحن العناصر الهشة؟">Can I ship fragile items?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Yes, we handle fragile items with special care. Make sure to label them clearly as 'Fragile' and use appropriate packaging. Additional insurance is recommended for valuable fragile items." data-ar="نعم، نتعامل مع العناصر الهشة بعناية خاصة. تأكد من تصنيفها بوضوح على أنها 'هشة' واستخدم التغليف المناسب. يوصى بالتأمين الإضافي للعناصر الهشة القيمة.">Yes, we handle fragile items with special care. Make sure to label them clearly as 'Fragile' and use appropriate packaging. Additional insurance is recommended for valuable fragile items.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category" id="pricing" style="display:none;">
+                <h2 class="faq-category-title"><span class="red" data-en="Pricing" data-ar="الأسعار">Pricing</span> <span data-en="Questions" data-ar="أسئلة">Questions</span></h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="cost price calculate shipping quote rate how much">
+                    <div class="faq-question">
+                        <h3 data-en="How is shipping cost calculated?" data-ar="كيف يتم حساب تكلفة الشحن؟">How is shipping cost calculated?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Shipping costs are based on weight, dimensions, destination, and service type. You can get an instant quote through our booking page by entering your shipment details." data-ar="تعتمد تكاليف الشحن على الوزن والأبعاد والوجهة ونوع الخدمة. يمكنك الحصول على عرض أسعار فوري من خلال صفحة الحجز عن طريق إدخال تفاصيل شحنتك.">Shipping costs are based on weight, dimensions, destination, and service type. You can get an instant quote through our booking page by entering your shipment details.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="payment methods pay cash card transfer credit debit">
+                    <div class="faq-question">
+                        <h3 data-en="What payment methods do you accept?" data-ar="ما هي طرق الدفع المقبولة؟">What payment methods do you accept?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="We accept cash, bank transfers, credit/debit cards, and digital payment methods. Payment is required before shipment pickup or upon booking confirmation." data-ar="نقبل النقد والتحويلات البنكية وبطاقات الائتمان/الخصم وطرق الدفع الرقمية. الدفع مطلوب قبل استلام الشحنة أو عند تأكيد الحجز.">We accept cash, bank transfers, credit/debit cards, and digital payment methods. Payment is required before shipment pickup or upon booking confirmation.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="hidden fees charges transparent extra additional">
+                    <div class="faq-question">
+                        <h3 data-en="Are there any hidden fees?" data-ar="هل هناك رسوم مخفية؟">Are there any hidden fees?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="No, we provide transparent pricing. All costs including customs duties (if applicable) will be clearly communicated before you confirm your booking." data-ar="لا، نوفر أسعارًا شفافة. سيتم توضيح جميع التكاليف بما في ذلك الرسوم الجمركية (إن وجدت) بوضوح قبل تأكيد حجزك.">No, we provide transparent pricing. All costs including customs duties (if applicable) will be clearly communicated before you confirm your booking.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="discount bulk volume wholesale corporate business special rates">
+                    <div class="faq-question">
+                        <h3 data-en="Do you offer discounts for bulk shipments?" data-ar="هل تقدمون خصومات للشحنات الكبيرة؟">Do you offer discounts for bulk shipments?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Yes, we offer special rates for regular customers and bulk shipments. Contact our sales team to discuss volume discounts and corporate packages." data-ar="نعم، نقدم أسعارًا خاصة للعملاء المنتظمين والشحنات الكبيرة. اتصل بفريق المبيعات لدينا لمناقشة خصومات الحجم والحزم المؤسسية.">Yes, we offer special rates for regular customers and bulk shipments. Contact our sales team to discuss volume discounts and corporate packages.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="insurance coverage protection value included extra">
+                    <div class="faq-question">
+                        <h3 data-en="Is insurance included in the price?" data-ar="هل التأمين مشمول في السعر؟">Is insurance included in the price?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Basic coverage is included, but we recommend purchasing additional insurance for high-value items. Insurance options will be presented during the booking process." data-ar="التغطية الأساسية مشمولة، لكننا نوصي بشراء تأمين إضافي للعناصر عالية القيمة. سيتم عرض خيارات التأمين أثناء عملية الحجز.">Basic coverage is included, but we recommend purchasing additional insurance for high-value items. Insurance options will be presented during the booking process.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category" id="customs" style="display:none;">
+                <h2 class="faq-category-title"><span class="red" data-en="Customs" data-ar="الجمارك">Customs</span> <span data-en="Questions" data-ar="أسئلة">Questions</span></h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="customs clearance documentation procedures handle process">
+                    <div class="faq-question">
+                        <h3 data-en="Do you handle customs clearance?" data-ar="هل تتعاملون مع التخليص الجمركي؟">Do you handle customs clearance?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Yes, we handle all customs documentation and clearance procedures on your behalf. Our team ensures smooth processing and compliance with all regulations." data-ar="نعم، نتعامل مع جميع الوثائق الجمركية وإجراءات التخليص نيابة عنك. يضمن فريقنا المعالجة السلسة والامتثال لجميع اللوائح.">Yes, we handle all customs documentation and clearance procedures on your behalf. Our team ensures smooth processing and compliance with all regulations.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="documents required papers invoice packing list identification">
+                    <div class="faq-question">
+                        <h3 data-en="What documents are required for customs?" data-ar="ما هي المستندات المطلوبة للجمارك؟">What documents are required for customs?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Typically, you'll need a commercial invoice, packing list, and identification documents. Our team will guide you through the specific requirements for your shipment." data-ar="عادةً، ستحتاج إلى فاتورة تجارية وقائمة تعبئة ووثائق تعريفية. سيرشدك فريقنا خلال المتطلبات المحددة لشحنتك.">Typically, you'll need a commercial invoice, packing list, and identification documents. Our team will guide you through the specific requirements for your shipment.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="prohibited restricted banned items cannot ship illegal dangerous">
+                    <div class="faq-question">
+                        <h3 data-en="Are there items prohibited from shipping?" data-ar="هل هناك عناصر محظورة من الشحن؟">Are there items prohibited from shipping?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Yes, certain items like hazardous materials, weapons, illegal substances, and perishables cannot be shipped. Contact us for a complete list of prohibited items." data-ar="نعم، لا يمكن شحن عناصر معينة مثل المواد الخطرة والأسلحة والمواد غير القانونية والمواد القابلة للتلف. اتصل بنا للحصول على قائمة كاملة بالعناصر المحظورة.">Yes, certain items like hazardous materials, weapons, illegal substances, and perishables cannot be shipped. Contact us for a complete list of prohibited items.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="duties taxes who pays charges fees recipient">
+                    <div class="faq-question">
+                        <h3 data-en="Who pays customs duties and taxes?" data-ar="من يدفع الرسوم الجمركية والضرائب؟">Who pays customs duties and taxes?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="Customs duties and taxes are typically paid by the recipient. We'll inform you of any applicable charges before delivery. Some shipments may be exempt based on value or type." data-ar="عادة ما يدفع المستلم الرسوم الجمركية والضرائب. سنبلغك بأي رسوم مطبقة قبل التسليم. قد تكون بعض الشحنات معفاة بناءً على القيمة أو النوع.">Customs duties and taxes are typically paid by the recipient. We'll inform you of any applicable charges before delivery. Some shipments may be exempt based on value or type.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)" data-keywords="held detained stuck customs delay problem issue resolve">
+                    <div class="faq-question">
+                        <h3 data-en="What happens if my shipment is held at customs?" data-ar="ماذا يحدث إذا تم احتجاز شحنتي في الجمارك؟">What happens if my shipment is held at customs?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-en="If your shipment is held, we'll contact you immediately with the reason and required action. Our customs team will assist you in resolving any issues quickly." data-ar="إذا تم احتجاز شحنتك، سنتصل بك فورًا مع السبب والإجراء المطلوب. سيساعدك فريق الجمارك لدينا في حل أي مشاكل بسرعة.">If your shipment is held, we'll contact you immediately with the reason and required action. Our customs team will assist you in resolving any issues quickly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2><span data-en="Still Have " data-ar="لا تزال لديك ">Still Have </span><span class="red" data-en="Questions?" data-ar="أسئلة؟">Questions?</span></h2>
+            <p data-en="Our customer support team is ready to help you with any questions or concerns." data-ar="فريق دعم العملاء لدينا جاهز لمساعدتك في أي أسئلة أو مخاوف.">Our customer support team is ready to help you with any questions or concerns.</p>
+            <div class="cta-buttons">
+                <a href="booking.html" class="btn-cta" data-en="Talk to a Specialist" data-ar="تحدث مع متخصص">Talk to a Specialist</a>
+                <a href="why-us.html" class="btn-secondary" data-en="Learn More About Us" data-ar="تعرف علينا أكثر">Learn More About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentLang = 'en';
+
+        function toggleMenu(){
+          const menu=document.getElementById('mobileMenu');
+          const hamburger=document.getElementById('hamburgerBtn');
+          menu.classList.toggle('active');
+          hamburger.classList.toggle('active');
+        } 
+        document.addEventListener('click',function(event){
+          const menu=document.getElementById('mobileMenu');
+          const hamburger=document.getElementById('hamburgerBtn');
+          const navbar=document.querySelector('.navbar');
+          if(!navbar.contains(event.target)&&menu.classList.contains('active')){
+            menu.classList.remove('active');
+            hamburger.classList.remove('active');
+          }
+        }); 
+        const hamburgerBtn=document.getElementById('hamburgerBtn');
+        if(hamburgerBtn){hamburgerBtn.addEventListener('click',toggleMenu);}
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            changeLang(currentLang);
+        }
+
+        function changeLang(lang) {
+            const body = document.body;
+            const langText = document.getElementById('langText');
+            const searchInput = document.getElementById('searchInput');
+            
+            currentLang = lang;
+            localStorage.setItem('preferred-lang', lang);
+            
+            if (lang === 'ar') {
+                body.setAttribute('dir', 'rtl');
+                langText.textContent = 'AR';
+                searchInput.placeholder = searchInput.getAttribute('data-placeholder-ar');
+            } else {
+                body.setAttribute('dir', 'ltr');
+                langText.textContent = 'EN';
+                searchInput.placeholder = searchInput.getAttribute('data-placeholder-en');
+            }
+            
+            document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+                const text = el.getAttribute('data-' + lang);
+                if (text) el.textContent = text;
+            });
+        }
+
+        function toggleFAQ(element) {
+            const wasActive = element.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+            if (!wasActive) element.classList.add('active');
+        }
+
+function showCategory(category) {
+            // مسح حقل البحث عند تغيير القسم
+            const searchInput = document.getElementById('searchInput');
+            searchInput.value = '';
+            
+            const searchMessage = document.getElementById('searchMessage');
+            searchMessage.classList.remove('active');
+            
+            // إزالة التمييز من جميع الأسئلة
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('highlight', 'hidden');
+            });
+            
+            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+            event.target.closest('.category-card').classList.add('active');
+            document.querySelectorAll('.faq-category').forEach(cat => cat.style.display = 'none');
+            document.getElementById(category).style.display = 'block';
+        }
+
+        // وظيفة البحث الذكية المحسّنة
+// وظيفة البحث الذكية المحسّنة - تبحث في كل الأقسام
+        function searchFAQs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const searchMessage = document.getElementById('searchMessage');
+            const searchMessageText = document.getElementById('searchMessageText');
+            const faqItems = document.querySelectorAll('.faq-item');
+            const faqCategories = document.querySelectorAll('.faq-category');
+            
+            // إزالة أي تمييز سابق
+            faqItems.forEach(item => {
+                item.classList.remove('highlight', 'hidden');
+            });
+            
+            if (searchTerm === '') {
+                searchMessage.classList.remove('active');
+                
+                // إعادة عرض القسم النشط فقط
+                faqCategories.forEach(category => {
+                    const activeCard = document.querySelector('.category-card.active');
+                    if (activeCard) {
+                        const activeCategoryId = activeCard.getAttribute('onclick').match(/'([^']+)'/)[1];
+                        if (category.id === activeCategoryId) {
+                            category.style.display = 'block';
+                        } else {
+                            category.style.display = 'none';
+                        }
+                    }
+                });
+                
+                faqItems.forEach(item => item.classList.remove('hidden'));
+                return;
+            }
+            
+            // عند البحث، إظهار جميع الأقسام
+            faqCategories.forEach(category => {
+                category.style.display = 'block';
+            });
+            
+            let foundCount = 0;
+            let firstMatch = null;
+            let matchesByCategory = {};
+            
+            faqItems.forEach(item => {
+                const keywords = item.getAttribute('data-keywords').toLowerCase();
+                const question = item.querySelector('h3').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                
+                // البحث الذكي: يبحث في الكلمات المفتاحية، السؤال، والإجابة
+                const searchWords = searchTerm.split(' ').filter(word => word.length > 0);
+                let matchScore = 0;
+                
+                searchWords.forEach(word => {
+                    if (keywords.includes(word)) matchScore += 3; // أعلى أولوية للكلمات المفتاحية
+                    if (question.includes(word)) matchScore += 2; // أولوية متوسطة للسؤال
+                    if (answer.includes(word)) matchScore += 1;   // أولوية أقل للإجابة
+                });
+                
+                if (matchScore > 0) {
+                    item.classList.remove('hidden');
+                    item.classList.add('highlight');
+                    foundCount++;
+                    
+                    // تتبع النتائج حسب القسم
+                    const categoryId = item.closest('.faq-category').id;
+                    if (!matchesByCategory[categoryId]) {
+                        matchesByCategory[categoryId] = 0;
+                    }
+                    matchesByCategory[categoryId]++;
+                    
+                    if (!firstMatch || matchScore > firstMatch.score) {
+                        firstMatch = { element: item, score: matchScore };
+                    }
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+            
+            // إخفاء الأقسام التي لا تحتوي على نتائج
+            faqCategories.forEach(category => {
+                const categoryId = category.id;
+                const visibleItems = category.querySelectorAll('.faq-item:not(.hidden)');
+                
+                if (visibleItems.length === 0) {
+                    category.style.display = 'none';
+                } else {
+                    category.style.display = 'block';
+                }
+            });
+            
+            // عرض رسالة النتائج
+            if (foundCount > 0) {
+                const messageEn = `Found ${foundCount} result${foundCount > 1 ? 's' : ''} across all categories`;
+                const messageAr = `تم العثور على ${foundCount} نتيجة في جميع الأقسام`;
+                searchMessageText.textContent = currentLang === 'ar' ? messageAr : messageEn;
+                searchMessageText.setAttribute('data-en', messageEn);
+                searchMessageText.setAttribute('data-ar', messageAr);
+                searchMessage.classList.add('active');
+                
+                // التمرير إلى أول نتيجة تلقائياً
+                if (firstMatch) {
+                    setTimeout(() => {
+                        firstMatch.element.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'center' 
+                        });
+                        
+                        // فتح السؤال تلقائياً
+                        setTimeout(() => {
+                            if (!firstMatch.element.classList.contains('active')) {
+                                firstMatch.element.classList.add('active');
+                            }
+                        }, 500);
+                    }, 100);
+                }
+            } else {
+                const messageEn = `No results found for "${searchTerm}". Try different keywords.`;
+                const messageAr = `لا توجد نتائج لـ "${searchTerm}". جرب كلمات مفتاحية أخرى.`;
+                searchMessageText.textContent = currentLang === 'ar' ? messageAr : messageEn;
+                searchMessageText.setAttribute('data-en', messageEn);
+                searchMessageText.setAttribute('data-ar', messageAr);
+                searchMessage.classList.add('active');
+                
+                // إخفاء جميع الأقسام عند عدم وجود نتائج
+                faqCategories.forEach(category => {
+                    category.style.display = 'none';
+                });
+            }
+        }
+
+        // إضافة مستمع للبحث الفوري
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', searchFAQs);
+            
+            // البحث عند الضغط على Enter
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchFAQs();
+                }
+            });
+        }
+
+        window.addEventListener('load', function() {
+            const savedLang = localStorage.getItem('preferred-lang');
+            if (savedLang) changeLang(savedLang);
+        });
+    </script>
+    <script src="header.js"></script>
+    <script src="footer.js"></script>
+</body>
+</html>
+	
+	
